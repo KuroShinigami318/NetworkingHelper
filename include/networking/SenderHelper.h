@@ -33,7 +33,7 @@ public:
 				auto waitable = utils::async(m_senderThread, [](ISocket* i_socket, ISocket::BytesT bytes, ISocket::BytesT msgBytes)
 					->utils::Result<void, SendRawTransferDataError>
 					{
-						if (auto writeResult = i_socket->WriteBytes(bytes); writeResult.isErr())
+						if (auto writeResult = i_socket->WriteBytesAsync(bytes); writeResult.isErr())
 						{
 							return make_inner_error<SendRawTransferDataError>(TransferErrorCode::SendFailed, writeResult.unwrapErr());
 						}
